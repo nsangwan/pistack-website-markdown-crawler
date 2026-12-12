@@ -1,0 +1,119 @@
+{
+  "title": "Website to Markdown",
+  "description": "Discover and extract static website content. Accepts HTTP and HTTPS starting URLs.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "description": "Enter one or more URLs. In sitemap mode, each URL identifies a site, or supply a sitemap XML URL directly.",
+      "type": "array",
+      "editor": "requestListSources",
+      "minItems": 1,
+      "prefill": [
+        {
+          "url": "https://clearexport.preps.in/"
+        }
+      ]
+    },
+    "mode": {
+      "title": "Discovery mode",
+      "description": "Auto checks LLM indexes and sitemaps, then falls back to link crawling.",
+      "type": "string",
+      "default": "auto",
+      "editor": "select",
+      "enum": [
+        "auto",
+        "sitemap",
+        "crawl",
+        "urls"
+      ],
+      "enumTitles": [
+        "Auto discovery",
+        "Sitemap only",
+        "Link crawl",
+        "Exact URLs"
+      ]
+    },
+    "includeGlobs": {
+      "title": "Include paths",
+      "description": "Paths to extract, such as /docs/** or regex:^/docs/v[0-9]+/. Empty includes all paths.",
+      "type": "array",
+      "default": [],
+      "editor": "stringList"
+    },
+    "excludeGlobs": {
+      "title": "Exclude paths",
+      "description": "Paths to skip. Exclusions take precedence over inclusions.",
+      "type": "array",
+      "default": [],
+      "editor": "stringList"
+    },
+    "sameDomainOnly": {
+      "title": "Stay on starting hostnames",
+      "description": "Allow only the hostnames in Start URLs.",
+      "type": "boolean",
+      "default": true
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "description": "Apply robots rules and crawl delays for the PiStackCrawler user agent.",
+      "type": "boolean",
+      "default": true
+    },
+    "maxPages": {
+      "title": "Maximum pages to fetch",
+      "description": "Maximum number of content URLs attempted, including failed or skipped responses. Discovery files are separate.",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "maxDepth": {
+      "title": "Maximum link depth",
+      "description": "Depth for link crawling. A starting URL is at depth zero.",
+      "type": "integer",
+      "default": 3,
+      "minimum": 0
+    },
+    "concurrency": {
+      "title": "Concurrent page requests",
+      "description": "Upper limit on concurrent content URL requests.",
+      "type": "integer",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 64
+    },
+    "minWordCount": {
+      "title": "Minimum word count",
+      "description": "Skip pages whose extracted content has fewer words.",
+      "type": "integer",
+      "default": 20,
+      "minimum": 0
+    },
+    "deduplicateByContentHash": {
+      "title": "Deduplicate Markdown",
+      "description": "Skip pages with the same SHA-256 hash of extracted Markdown.",
+      "type": "boolean",
+      "default": true
+    },
+    "chunkSizeChars": {
+      "title": "RAG chunk size",
+      "description": "Maximum UTF-16 characters per chunk. Set to 0 to disable chunking, or choose a size of at least 2.",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "chunkOverlapChars": {
+      "title": "RAG chunk overlap",
+      "description": "Characters shared by neighboring chunks. Must be smaller than chunk size when nonzero.",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": [
+    "startUrls"
+  ]
+}

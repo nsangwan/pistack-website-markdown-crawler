@@ -1,0 +1,20 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "pricingPerEvent": {
+    "actorChargeEvents": {
+      "actor-start": {
+        "eventTitle": "Actor start",
+        "eventDescription": "Charged once when a run starts with valid input.",
+        "eventPriceUsd": 0.001,
+        "isOneTimeEvent": true,
+        "isPrimaryEvent": false
+      },
+      "page-extracted": {
+        "eventTitle": "Page extracted",
+        "eventDescription": "Charged for each Markdown page written to the default dataset.",
+        "eventPriceUsd": 0.0006,
+        "isPrimaryEvent": true
+      }
+    }
+  }
+}

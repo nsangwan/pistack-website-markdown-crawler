@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Website Markdown and crawl summary",
+  "properties": {
+    "pages": {
+      "type": "string",
+      "title": "Extracted pages",
+      "description": "One record per accepted page, including full Markdown and optional RAG chunks.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Crawl summary",
+      "description": "Run totals, skip reasons, errors, and charge limit status.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

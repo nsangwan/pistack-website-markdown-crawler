@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "website-markdown-crawler",
+  "title": "PiStack Fast Website & Sitemap to Clean LLM Markdown Crawler",
+  "description": "Crawl websites and sitemaps over HTTP and extract clean, deduplicated GitHub-flavored Markdown with optional RAG chunks.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "dockerContextDir": "..",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

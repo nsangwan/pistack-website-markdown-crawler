@@ -1,0 +1,226 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "Final HTTP URL after redirects."
+      },
+      "canonicalUrl": {
+        "type": "string",
+        "description": "Resolved canonical link, or the final URL."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Page title."
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Page metadata description."
+      },
+      "lang": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Declared content language or locale."
+      },
+      "author": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Declared author."
+      },
+      "publishedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Publication date as supplied by the page."
+      },
+      "h1": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "First retained H1."
+      },
+      "headings": {
+        "type": "array",
+        "description": "Retained headings in document order.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "level": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "text": {
+              "type": "string",
+              "description": "Heading text."
+            }
+          },
+          "required": [
+            "level",
+            "text"
+          ]
+        }
+      },
+      "markdown": {
+        "type": "string",
+        "description": "Full extracted GitHub-flavored Markdown."
+      },
+      "wordCount": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Number of words in extracted content."
+      },
+      "estimatedTokens": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Full Markdown length divided by four, rounded up."
+      },
+      "outboundLinks": {
+        "type": "array",
+        "description": "Unique links to other hostnames in retained content.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "internalLinks": {
+        "type": "array",
+        "description": "Unique links on the page hostname in retained content.",
+        "items": {
+          "type": "string"
+        }
+      },
+      "httpStatus": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "HTTP status of the final response."
+      },
+      "contentType": {
+        "type": "string",
+        "description": "Media type returned by the server."
+      },
+      "chunks": {
+        "type": "array",
+        "description": "Optional Markdown slices for retrieval pipelines.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Zero-based index within this page."
+            },
+            "startChar": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Inclusive UTF-16 offset in full Markdown."
+            },
+            "endChar": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Exclusive UTF-16 offset in full Markdown."
+            },
+            "markdown": {
+              "type": "string",
+              "description": "Exact slice of full Markdown."
+            },
+            "estimatedTokens": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Approximate tokens in this chunk."
+            }
+          },
+          "required": [
+            "index",
+            "startChar",
+            "endChar",
+            "markdown",
+            "estimatedTokens"
+          ]
+        }
+      },
+      "scrapedAt": {
+        "type": "string",
+        "format": "date-time",
+        "description": "Extraction time in UTC."
+      }
+    },
+    "required": [
+      "url",
+      "canonicalUrl",
+      "title",
+      "description",
+      "lang",
+      "author",
+      "publishedAt",
+      "h1",
+      "headings",
+      "markdown",
+      "wordCount",
+      "estimatedTokens",
+      "outboundLinks",
+      "internalLinks",
+      "httpStatus",
+      "contentType",
+      "scrapedAt"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Extracted pages",
+      "transformation": {
+        "fields": [
+          "url",
+          "title",
+          "wordCount",
+          "estimatedTokens",
+          "markdown",
+          "scrapedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "Page URL",
+            "format": "link"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "wordCount": {
+            "label": "Words",
+            "format": "number"
+          },
+          "estimatedTokens": {
+            "label": "Estimated tokens",
+            "format": "number"
+          },
+          "markdown": {
+            "label": "Markdown",
+            "format": "text"
+          },
+          "scrapedAt": {
+            "label": "Extracted at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}
